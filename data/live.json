@@ -1,0 +1,93 @@
+{
+  "state": "live",
+  "statusPill": {
+    "text": "Live",
+    "type": "live"
+  },
+  "destinationTag": "Lasu Main Rd, Ojo",
+  "rider": {
+    "name": "Tolu"
+  },
+  "eyebrow": "TOLU'S TRIP",
+  "headline": "Tolu is on the way to Ojo",
+  "updatedAt": "12:21",
+  "metrics": {
+    "left": {
+      "type": "peach",
+      "label": "Arrives in",
+      "value": "14 min",
+      "subtext": "around 12:35"
+    },
+    "right": {
+      "type": "mint",
+      "label": "Distance left",
+      "value": "6.2 km",
+      "subtext": "of 12.7 km"
+    }
+  },
+  "route": {
+    "fromLabel": "From",
+    "fromAddress": "Agunmo, Lagos-Badagry Expy",
+    "toLabel": "To",
+    "toAddress": "Lasu Main Rd, Ojo, Lagos",
+    "progressPercent": 51,
+    "progressNote": "51% of the trip done",
+    "isComplete": false
+  },
+  "driver": {
+    "cardEyebrow": "RIDING WITH",
+    "name": "Emeka O.",
+    "initial": "E",
+    "verifiedText": "Verified GetDrives driver",
+    "plate": {
+      "region": "LAGOS",
+      "number": "LSR 482 KD"
+    },
+    "vehicle": "Grey Toyota Camry",
+    "photos": [
+      { "id": "front", "label": "Front" },
+      { "id": "side", "label": "Side" },
+      { "id": "back", "label": "Back" }
+    ],
+    "photosNote": "Vehicle photos the driver added to GetDrives"
+  },
+  "actions": {
+    "emergencyText": "Emergency 112",
+    "emergencyNumber": "112",
+    "emergencyDisclaimer": "Call 112 only if you think Tolu is in danger."
+  },
+  "share": {
+    "showShareCard": true,
+    "title": "Share this trip",
+    "subtitle": "Anyone with the link can follow along.",
+    "buttonText": "Copy link",
+    "copiedText": "Link copied",
+    "lockNote": "This link stops working when the trip ends."
+  },
+  "promo": {
+    "tag": "RIDING SOON?",
+    "headline": "Set your fare.\nChoose your ride.",
+    "description": "GetDrives connects riders and drivers directly, so you decide the price and the driver.",
+    "buttonText": "Get the GetDrives app",
+    "buttonUrl": "https://getdrives.com",
+    "siteDomain": "getdrives.com"
+  },
+  "map": {
+    "pickup": { "x": 18, "y": 68, "label": "Pickup" },
+    "destination": { "x": 82, "y": 22, "label": "Lasu Main Rd, Ojo" },
+    "destinationTag": "Lasu Main Rd, Ojo",
+    "car": { "x": 55, "y": 40, "heading": 75 },
+    "completedPath": [
+      [18, 68],
+      [36, 68],
+      [36, 42],
+      [55, 40]
+    ],
+    "remainingPath": [
+      [55, 40],
+      [70, 38],
+      [71, 25],
+      [82, 22]
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "state": "ended",
+  "statusPill": {
+    "text": "Trip ended",
+    "type": "ended"
+  },
+  "destinationTag": "Lasu Main Rd, Ojo",
+  "rider": {
+    "name": "Tolu"
+  },
+  "eyebrow": "TOLU'S TRIP",
+  "headline": "Tolu arrived safely",
+  "subtitle": "Tolu reached Lasu Main Rd, Ojo, Lagos at 12:38.",
+  "metrics": {
+    "left": {
+      "type": "mint",
+      "label": "Trip time",
+      "value": "31 min",
+      "subtext": null
+    },
+    "right": {
+      "type": "neutral",
+      "label": "Distance",
+      "value": "12.7 km",
+      "subtext": null
+    }
+  },
+  "route": {
+    "fromLabel": "Left at 12:07",
+    "fromAddress": "Agunmo, Lagos-Badagry Expy",
+    "toLabel": "Arrived at 12:38",
+    "toAddress": "Lasu Main Rd, Ojo, Lagos",
+    "progressPercent": 100,
+    "progressNote": "Trip complete",
+    "isComplete": true
+  },
+  "driver": null,
+  "actions": null,
+  "share": null,
+  "expiredNotice": {
+    "title": "This link has now expired",
+    "message": "Tolu's location is no longer shared, and the driver and car details are hidden."
+  },
+  "promo": {
+    "tag": "YOUR TURN",
+    "headline": "Set your fare.\nChoose your ride.",
+    "description": "GetDrives connects riders and drivers directly, so you decide the price and the driver.",
+    "buttonText": "Get the GetDrives app",
+    "buttonUrl": "https://getdrives.com",
+    "siteDomain": "getdrives.com"
+  },
+  "map": {
+    "pickup": { "x": 18, "y": 68, "label": "Pickup" },
+    "destination": { "x": 82, "y": 22, "label": "Lasu Main Rd, Ojo" },
+    "destinationTag": "Lasu Main Rd, Ojo",
+    "completedPath": [
+      [18, 68],
+      [36, 68],
+      [36, 42],
+      [70, 38],
+      [71, 25],
+      [82, 22]
+    ]
+  }
+}

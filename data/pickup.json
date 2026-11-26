@@ -1,0 +1,90 @@
+{
+  "state": "pickup",
+  "statusPill": {
+    "text": "Live",
+    "type": "live"
+  },
+  "destinationTag": "Going to Ojo",
+  "rider": {
+    "name": "Tolu"
+  },
+  "eyebrow": "TOLU'S TRIP",
+  "headline": "The driver is almost at Tolu's pickup",
+  "updatedAt": "12:04",
+  "metrics": {
+    "left": {
+      "type": "peach",
+      "label": "Driver arrives in",
+      "value": "4 min",
+      "subtext": "around 12:08"
+    },
+    "right": {
+      "type": "mint",
+      "label": "Driver is",
+      "value": "1.1 km",
+      "subtext": "from the pickup"
+    }
+  },
+  "route": {
+    "fromLabel": "Pickup",
+    "fromAddress": "Agunmo, Lagos-Badagry Expy",
+    "toLabel": "Going to",
+    "toAddress": "Lasu Main Rd, Ojo, Lagos",
+    "progressPercent": 0,
+    "progressNote": "The trip starts when Tolu gets in. You'll see it move here.",
+    "isComplete": false
+  },
+  "driver": {
+    "cardEyebrow": "TOLU'S DRIVER",
+    "name": "Emeka O.",
+    "initial": "E",
+    "verifiedText": "Verified GetDrives driver",
+    "plate": {
+      "region": "LAGOS",
+      "number": "LSR 482 KD"
+    },
+    "vehicle": "Grey Toyota Camry",
+    "photos": [
+      { "id": "front", "label": "Front" },
+      { "id": "side", "label": "Side" },
+      { "id": "back", "label": "Back" }
+    ],
+    "photosNote": "Vehicle photos the driver added to GetDrives"
+  },
+  "actions": {
+    "emergencyText": "Emergency 112",
+    "emergencyNumber": "112",
+    "emergencyDisclaimer": "Call 112 only if you think Tolu is in danger."
+  },
+  "share": {
+    "showShareCard": false,
+    "lockNote": "This link stops working when the trip ends."
+  },
+  "promo": {
+    "tag": "RIDING SOON?",
+    "headline": "Set your fare.\nChoose your ride.",
+    "description": "GetDrives connects riders and drivers directly, so you decide the price and the driver.",
+    "buttonText": "Get the GetDrives app",
+    "buttonUrl": "https://getdrives.com",
+    "siteDomain": "getdrives.com"
+  },
+  "map": {
+    "pickup": { "x": 18, "y": 68, "label": "Tolu's pickup" },
+    "destination": { "x": 82, "y": 22, "label": "Going to Ojo" },
+    "destinationTag": "Going to Ojo",
+    "car": { "x": 38, "y": 69, "heading": 180 },
+    "driverRoute": [
+      [36, 32],
+      [36, 69],
+      [38, 69]
+    ],
+    "tripRoute": [
+      [18, 68],
+      [36, 68],
+      [36, 42],
+      [70, 38],
+      [71, 25],
+      [82, 22]
+    ]
+  }
+}

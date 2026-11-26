@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GetDrives - Share My Ride</title>
+  
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Centered Mobile Container (max-width: 430px) -->
+  <div class="app-viewport">
+    
+    <!-- Loading State View -->
+    <div id="loading-view" class="state-view loading-view" aria-live="polite" aria-busy="true">
+      <div class="spinner" role="status" aria-label="Loading trip details"></div>
+      <p class="loading-text">Loading trip details...</p>
+    </div>
+
+    <!-- Error State View (Invalid / Missing link) -->
+    <div id="error-view" class="state-view error-view hidden" aria-live="assertive">
+      <div class="error-card">
+        <div class="brand-pill-static">
+          <span class="brand-badge">G</span>
+          <span class="brand-name">GetDrives</span>
+        </div>
+        <div class="error-icon" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h1 class="error-title" id="error-title">This link isn't valid</h1>
+        <p class="error-desc" id="error-desc">This ride share link may have expired or is incomplete. You can test the tracking prototype with the demo links below:</p>
+        
+        <div class="demo-links">
+          <a href="?state=live" class="btn btn-demo">
+            <span>● Live Trip</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="?state=pickup" class="btn btn-demo">
+            <span>● Driver on the way</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="?state=ended" class="btn btn-demo">
+            <span>✓ Trip ended</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trip Content Container -->
+    <main id="trip-content" class="trip-content hidden">
+      
+      <!-- Top Map Section -->
+      <section class="map-section" aria-label="Ride tracking map">
+        <!-- Floating Header Controls -->
+        <header class="map-overlay-header">
+          <!-- GetDrives Brand Pill -->
+          <div class="floating-pill brand-pill" aria-label="GetDrives tracking">
+            <span class="brand-badge" aria-hidden="true">G</span>
+            <span class="brand-name">GetDrives</span>
+          </div>
+
+          <!-- Status Pill (Live / Trip ended) -->
+          <div id="status-pill" class="floating-pill status-pill" aria-live="polite">
+            <span class="status-dot" id="status-dot"></span>
+            <span class="status-text" id="status-text">Live</span>
+          </div>
+        </header>
+
+        <!-- SVG Map Container (rendered by map.js) -->
+        <div id="map-canvas-container" class="map-canvas-container"></div>
+
+        <!-- Re-centre Button -->
+        <button id="btn-recenter" class="btn-recenter" aria-label="Re-centre map view" title="Re-centre map">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"></circle>
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <circle cx="12" cy="12" r="2" fill="#0B0B0B"></circle>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Bottom Sheet Overlapping Map -->
+      <section class="bottom-sheet" aria-label="Trip status and details">
+        
+        <!-- Sheet Header -->
+        <div class="sheet-header">
+          <div class="eyebrow-row">
+            <div id="ended-check-badge" class="ended-check-badge hidden" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <span class="eyebrow-text" id="rider-eyebrow">TOLU'S TRIP</span>
+          </div>
+
+          <h1 class="trip-headline" id="trip-headline">Tolu is on the way to Ojo</h1>
+
+          <div id="trip-live-indicator" class="trip-live-indicator">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="trip-updated-text">Live, updated at 12:21</span>
+          </div>
+
+          <p id="trip-subtitle" class="trip-subtitle hidden"></p>
+        </div>
+
+        <!-- Metric Tiles Grid -->
+        <div class="metrics-grid">
+          <!-- Left Tile (Peach or Mint) -->
+          <div class="metric-tile" id="metric-left-tile">
+            <span class="metric-label" id="metric-left-label">Arrives in</span>
+            <div class="metric-value" id="metric-left-value">14 min</div>
+            <span class="metric-subtext" id="metric-left-subtext">around 12:35</span>
+          </div>
+
+          <!-- Right Tile (Mint or Neutral) -->
+          <div class="metric-tile" id="metric-right-tile">
+            <span class="metric-label" id="metric-right-label">Distance left</span>
+            <div class="metric-value" id="metric-right-value">6.2 km</div>
+            <span class="metric-subtext" id="metric-right-subtext">of 12.7 km</span>
+          </div>
+        </div>
+
+        <!-- Route Card -->
+        <div class="card route-card" aria-label="Route summary">
+          <div class="route-timeline">
+            <!-- Origin Stop -->
+            <div class="route-stop">
+              <div class="stop-marker-col">
+                <span class="stop-dot dot-origin" aria-hidden="true"></span>
+                <span class="timeline-stem" aria-hidden="true"></span>
+              </div>
+              <div class="stop-details">
+                <span class="stop-label" id="route-from-label">From</span>
+                <span class="stop-address" id="route-from-address">Agunmo, Lagos-Badagry Expy</span>
+              </div>
+            </div>
+
+            <!-- Destination Stop -->
+            <div class="route-stop">
+              <div class="stop-marker-col">
+                <span class="stop-dot dot-dest" id="route-dest-dot" aria-hidden="true"></span>
+              </div>
+              <div class="stop-details">
+                <span class="stop-label" id="route-to-label">To</span>
+                <span class="stop-address" id="route-to-address">Lasu Main Rd, Ojo, Lagos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trip Progress Bar -->
+          <div class="progress-container">
+            <div class="progress-track" role="progressbar" id="progress-bar-track" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" id="progress-bar-fill"></div>
+            </div>
+            <div class="progress-caption" id="progress-bar-caption">51% of the trip done</div>
+          </div>
+        </div>
+
+        <!-- Driver & Vehicle Card (Hidden in ended state) -->
+        <div id="driver-card" class="card driver-card">
+          <span class="driver-card-eyebrow" id="driver-card-eyebrow">RIDING WITH</span>
+
+          <div class="driver-profile-row">
+            <div class="driver-avatar" id="driver-avatar" aria-hidden="true">E</div>
+            <div class="driver-info">
+              <div class="driver-name" id="driver-name">Emeka O.</div>
+              <div class="driver-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span id="driver-verified-text">Verified GetDrives driver</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nigerian License Plate Box -->
+          <div class="nigerian-plate" aria-label="Vehicle license plate">
+            <div class="plate-region" id="plate-region">LAGOS</div>
+            <div class="plate-number" id="plate-number">LSR 482 KD</div>
+          </div>
+
+          <div class="vehicle-model" id="vehicle-model">Grey Toyota Camry</div>
+
+          <!-- Vehicle Photo Tiles -->
+          <div class="vehicle-photos-grid" id="vehicle-photos-grid">
+            <div class="photo-tile">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11l2-5h10l2 5"></path>
+                <rect x="3" y="11" width="18" height="8" rx="2"></rect>
+                <circle cx="7.5" cy="15" r="1.5"></circle>
+                <circle cx="16.5" cy="15" r="1.5"></circle>
+              </svg>
+              <span class="photo-label">Front</span>
+            </div>
+            <div class="photo-tile">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 13l2-4h11l4 4v5H3v-5z"></path>
+                <circle cx="7" cy="18" r="2"></circle>
+                <circle cx="17" cy="18" r="2"></circle>
+              </svg>
+              <span class="photo-label">Side</span>
+            </div>
+            <div class="photo-tile">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11l2-5h10l2 5"></path>
+                <rect x="3" y="11" width="18" height="8" rx="2"></rect>
+                <circle cx="7.5" cy="15" r="1.5"></circle>
+                <circle cx="16.5" cy="15" r="1.5"></circle>
+                <line x1="9" y1="13" x2="15" y2="13"></line>
+              </svg>
+              <span class="photo-label">Back</span>
+            </div>
+          </div>
+          <p class="vehicle-photos-note" id="vehicle-photos-note">Vehicle photos the driver added to GetDrives</p>
+        </div>
+
+        <!-- Action Buttons (Emergency) -->
+        <div id="trip-actions-section" class="trip-actions-section">
+          <div class="action-buttons-row">
+            <button id="btn-emergency" class="btn btn-emergency" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span id="btn-emergency-text">Emergency 112</span>
+            </button>
+          </div>
+          <p class="action-disclaimer" id="action-disclaimer">Call 112 only if you think Tolu is in danger.</p>
+        </div>
+
+        <!-- Share Trip Card (Live state) -->
+        <div id="share-card" class="card share-card hidden">
+          <div class="share-info">
+            <div class="share-title" id="share-title">Share this trip</div>
+            <div class="share-subtitle" id="share-subtitle">Anyone with the link can follow along.</div>
+          </div>
+          <button id="btn-copy-link" class="btn btn-copy" type="button" aria-label="Copy trip tracking link">
+            <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span id="copy-btn-text">Copy link</span>
+          </button>
+        </div>
+
+        <!-- Security / Lock Note -->
+        <div id="lock-note-row" class="lock-note-row">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="lock-note-text">This link stops working when the trip ends.</span>
+        </div>
+
+        <!-- Expired Notice Card (Ended state) -->
+        <div id="expired-notice-card" class="card expired-notice-card hidden">
+          <div class="expired-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B0B0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="expired-title" id="expired-title">This link has now expired</span>
+          </div>
+          <p class="expired-body" id="expired-message">Tolu's location is no longer shared, and the driver and car details are hidden.</p>
+        </div>
+
+        <!-- Dark Promo Card -->
+        <aside class="promo-card" aria-label="GetDrives application promotion">
+          <div class="promo-tag" id="promo-tag">RIDING SOON?</div>
+          <h2 class="promo-headline" id="promo-headline">Set your fare.<br>Choose your ride.</h2>
+          <p class="promo-body" id="promo-body">GetDrives connects riders and drivers directly, so you decide the price and the driver.</p>
+          <a id="promo-btn" href="https://getdrives.com" class="btn btn-promo" target="_blank" rel="noopener">Get the GetDrives app</a>
+          <a id="promo-domain" href="https://getdrives.com" class="promo-domain" target="_blank" rel="noopener">getdrives.com</a>
+        </aside>
+
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Vanilla Scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
